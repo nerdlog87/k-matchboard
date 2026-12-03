@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-03T01:29:39+09:00",
+ "generatedAt": "2026-12-04T05:47:30+09:00",
  "sports": [
   "축구",
   "야구",
@@ -26,7 +26,7 @@
    "count": 228,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:28:44+09:00"
+   "fetchedAt": "2026-12-04T05:46:23+09:00"
   },
   {
    "name": "K리그2",
@@ -43,10 +43,10 @@
     "light": "#F7E5E8",
     "dark": "#381F1D"
    },
-   "count": 274,
+   "count": 275,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:28:50+09:00"
+   "fetchedAt": "2026-12-04T05:46:32+09:00"
   },
   {
    "name": "코리아컵",
@@ -66,7 +66,7 @@
    "count": 0,
    "status": "empty",
    "error": "",
-   "fetchedAt": "2026-12-03T01:28:56+09:00"
+   "fetchedAt": "2026-12-04T05:46:41+09:00"
   },
   {
    "name": "ACL 엘리트",
@@ -86,7 +86,7 @@
    "count": 35,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:01+09:00"
+   "fetchedAt": "2026-12-04T05:46:46+09:00"
   },
   {
    "name": "ACL 2",
@@ -106,7 +106,7 @@
    "count": 14,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:04+09:00"
+   "fetchedAt": "2026-12-04T05:46:51+09:00"
   },
   {
    "name": "K3리그",
@@ -126,7 +126,7 @@
    "count": 182,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:18+09:00"
+   "fetchedAt": "2026-12-04T05:47:06+09:00"
   },
   {
    "name": "K4리그",
@@ -146,7 +146,7 @@
    "count": 156,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:31+09:00"
+   "fetchedAt": "2026-12-04T05:47:20+09:00"
   },
   {
    "name": "KBO 리그",
@@ -186,7 +186,7 @@
    "count": 369,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:32+09:00"
+   "fetchedAt": "2026-12-04T05:47:21+09:00"
   },
   {
    "name": "WKBL",
@@ -206,7 +206,7 @@
    "count": 105,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:37+09:00"
+   "fetchedAt": "2026-12-04T05:47:28+09:00"
   },
   {
    "name": "V리그 남자부",
@@ -226,7 +226,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:39+09:00"
+   "fetchedAt": "2026-12-04T05:47:30+09:00"
   },
   {
    "name": "V리그 여자부",
@@ -246,7 +246,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-03T01:29:39+09:00"
+   "fetchedAt": "2026-12-04T05:47:30+09:00"
   },
   {
    "name": "KOVO컵",
@@ -30890,24 +30890,6 @@
    "date": "2026-11-03",
    "time": "19:00",
    "round": null,
-   "home": "가시와 레이솔",
-   "away": "대전",
-   "venue": "가시와 싸커스타디움",
-   "finished": true,
-   "homeGoal": 2,
-   "awayGoal": 0,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "",
-   "ticketKind": ""
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-11-03",
-   "time": "19:00",
-   "round": null,
    "home": "전북",
    "away": "조호르",
    "venue": "전주 월드컵",
@@ -30919,6 +30901,24 @@
    "note": "",
    "ticketUrl": "https://www.hyundai-motorsfc.com",
    "ticketKind": "club"
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-11-03",
+   "time": "19:00",
+   "round": null,
+   "home": "가시와 레이솔",
+   "away": "대전",
+   "venue": "가시와 싸커스타디움",
+   "finished": true,
+   "homeGoal": 2,
+   "awayGoal": 0,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "",
+   "ticketKind": ""
   },
   {
    "sport": "농구",
@@ -33212,24 +33212,6 @@
    "date": "2026-11-24",
    "time": "19:00",
    "round": null,
-   "home": "대전",
-   "away": "베이징 FC",
-   "venue": "대전 월드컵",
-   "finished": true,
-   "homeGoal": 3,
-   "awayGoal": 2,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "https://www.dhcfc.kr/",
-   "ticketKind": "club"
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-11-24",
-   "time": "19:00",
-   "round": null,
    "home": "교토 상가",
    "away": "포항",
    "venue": "교토 스타디움",
@@ -33241,6 +33223,24 @@
    "note": "",
    "ticketUrl": "",
    "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-11-24",
+   "time": "19:00",
+   "round": null,
+   "home": "대전",
+   "away": "베이징 FC",
+   "venue": "대전 월드컵",
+   "finished": true,
+   "homeGoal": 3,
+   "awayGoal": 2,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.dhcfc.kr/",
+   "ticketKind": "club"
   },
   {
    "sport": "배구",
@@ -34223,9 +34223,9 @@
    "home": "서울",
    "away": "멜버른 빅토리",
    "venue": "서울 월드컵",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 2,
+   "awayGoal": 2,
    "broadcast": "",
    "attendance": 0,
    "note": "",
@@ -34241,9 +34241,9 @@
    "home": "전북",
    "away": "감바 오사카",
    "venue": "전주 월드컵",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 1,
+   "awayGoal": 0,
    "broadcast": "",
    "attendance": 0,
    "note": "",
@@ -34263,7 +34263,7 @@
    "homeGoal": 1,
    "awayGoal": 1,
    "broadcast": "생활체육TV",
-   "attendance": 5126,
+   "attendance": 5119,
    "note": "",
    "ticketUrl": "https://www.seoulelandfc.com",
    "ticketKind": "club"
@@ -34349,9 +34349,9 @@
    "home": "고양 소노",
    "away": "서울 SK",
    "venue": "고양소노아레나",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 81,
+   "awayGoal": 73,
    "broadcast": "IB SPORTS",
    "attendance": null,
    "note": "",
@@ -34367,9 +34367,9 @@
    "home": "창원 LG",
    "away": "안양 정관장",
    "venue": "창원체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 82,
+   "awayGoal": 79,
    "broadcast": "tvN SPORTS",
    "attendance": null,
    "note": "",
@@ -34385,9 +34385,9 @@
    "home": "대한항공",
    "away": "한국전력",
    "venue": "인천계양체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 0,
+   "awayGoal": 3,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -34403,9 +34403,9 @@
    "home": "GS칼텍스",
    "away": "IBK기업은행",
    "venue": "서울장충체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 3,
+   "awayGoal": 2,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -34698,6 +34698,24 @@
    "attendance": null,
    "note": "",
    "ticketUrl": "https://promy.kbl.or.kr/",
+   "ticketKind": "club"
+  },
+  {
+   "sport": "축구",
+   "league": "K리그2",
+   "date": "2026-12-05",
+   "time": "16:30",
+   "round": 36,
+   "home": "서울E",
+   "away": "대구",
+   "venue": "목동 종합 운동장",
+   "finished": false,
+   "homeGoal": null,
+   "awayGoal": null,
+   "broadcast": "MAXPORTS",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.seoulelandfc.com",
    "ticketKind": "club"
   },
   {
