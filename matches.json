@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-09T12:33:33+09:00",
+ "generatedAt": "2026-12-09T14:12:32+09:00",
  "sports": [
   "축구",
   "야구",
@@ -26,7 +26,7 @@
    "count": 228,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:32:35+09:00"
+   "fetchedAt": "2026-12-09T14:11:36+09:00"
   },
   {
    "name": "K리그2",
@@ -46,7 +46,7 @@
    "count": 275,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:32:42+09:00"
+   "fetchedAt": "2026-12-09T14:11:43+09:00"
   },
   {
    "name": "코리아컵",
@@ -66,7 +66,7 @@
    "count": 0,
    "status": "empty",
    "error": "",
-   "fetchedAt": "2026-12-09T12:32:49+09:00"
+   "fetchedAt": "2026-12-09T14:11:48+09:00"
   },
   {
    "name": "ACL 엘리트",
@@ -86,7 +86,7 @@
    "count": 35,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:32:54+09:00"
+   "fetchedAt": "2026-12-09T14:11:53+09:00"
   },
   {
    "name": "ACL 2",
@@ -106,7 +106,7 @@
    "count": 14,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:32:58+09:00"
+   "fetchedAt": "2026-12-09T14:11:57+09:00"
   },
   {
    "name": "K3리그",
@@ -126,7 +126,7 @@
    "count": 182,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:11+09:00"
+   "fetchedAt": "2026-12-09T14:12:11+09:00"
   },
   {
    "name": "K4리그",
@@ -146,7 +146,7 @@
    "count": 156,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:24+09:00"
+   "fetchedAt": "2026-12-09T14:12:23+09:00"
   },
   {
    "name": "KBO 리그",
@@ -186,7 +186,7 @@
    "count": 369,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:26+09:00"
+   "fetchedAt": "2026-12-09T14:12:25+09:00"
   },
   {
    "name": "WKBL",
@@ -206,7 +206,7 @@
    "count": 105,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:32+09:00"
+   "fetchedAt": "2026-12-09T14:12:31+09:00"
   },
   {
    "name": "V리그 남자부",
@@ -226,7 +226,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:33+09:00"
+   "fetchedAt": "2026-12-09T14:12:32+09:00"
   },
   {
    "name": "V리그 여자부",
@@ -246,7 +246,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-09T12:33:33+09:00"
+   "fetchedAt": "2026-12-09T14:12:32+09:00"
   },
   {
    "name": "KOVO컵",
@@ -28586,24 +28586,6 @@
    "date": "2026-10-13",
    "time": "19:00",
    "round": null,
-   "home": "상하이 포트 FC",
-   "away": "대전",
-   "venue": "푸둥아레나",
-   "finished": true,
-   "homeGoal": 1,
-   "awayGoal": 1,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "",
-   "ticketKind": ""
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-10-13",
-   "time": "19:00",
-   "round": null,
    "home": "포항",
    "away": "조호르",
    "venue": "포항 스틸야드",
@@ -28615,6 +28597,24 @@
    "note": "",
    "ticketUrl": "https://www.steelers.co.kr",
    "ticketKind": "club"
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-10-13",
+   "time": "19:00",
+   "round": null,
+   "home": "상하이 포트 FC",
+   "away": "대전",
+   "venue": "푸둥아레나",
+   "finished": true,
+   "homeGoal": 1,
+   "awayGoal": 1,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "",
+   "ticketKind": ""
   },
   {
    "sport": "농구",
