@@ -73,14 +73,16 @@ class TG:
         r.raise_for_status()
         return r.json().get("result") or []
 
-    def send(self, text, keyboard=None):
+    def send(self, text, keyboard=None, silent=False):
+        """silent=True 면 소리·진동 없이 도착한다 (텔레그램 disable_notification)."""
         if self.dry:
-            print("─" * 46)
+            print("─" * 46 + (" 🔕" if silent else " 🔔"))
             print(text)
             if keyboard:
                 print(f"[버튼] {keyboard['keyboard'][0][0]['text']} → {keyboard['keyboard'][0][0]['web_app']['url'][:90]}…")
             return True
-        body = {"chat_id": self.chat, "text": text, "disable_web_page_preview": True}
+        body = {"chat_id": self.chat, "text": text, "disable_web_page_preview": True,
+                "disable_notification": bool(silent)}
         if keyboard:
             body["reply_markup"] = keyboard
         r = requests.post(f"{self.base}/sendMessage", timeout=30, json=body)
@@ -240,9 +242,49 @@ def subs_summary(subs):
     return "\n".join(f"{i+1}. {rule_label(r)}" for i, r in enumerate(subs)) or "저장된 조건이 없습니다."
 
 
-def handle_commands(tg, state):
-    """봇이 받은 메시지를 읽어 구독을 갱신한다. 주인의 chat_id 만 믿는다."""
+# ── 관심 경기 (⭐) ─────────────────────────────────────────────────────
+# 경기 알림 메시지에 답장하면 그 경기를 찍어둔다. 찍은 경기만 '예매 하루 전'에 소리 알림이 간다.
+# 나머지 알림은 전부 소리 없이 보내므로, 채팅방 알림을 켜둬도 시끄럽지 않다.
+UNWATCH_WORDS = {"취소", "해제", "삭제", "빼기", "빼줘", "x", "X", "❌"}
+
+
+def match_key(m):
+    return f"{m['date']}|{m['league']}|{norm(m['home'])}|{norm(m['away'])}"
+
+
+def find_match_in_text(text, data):
+    """답장 대상 메시지 본문에서 경기를 찾는다.
+    본문에 '홈 vs 원정' 과 'MM/DD(' 가 함께 있는 경기를 고른다. 예전 형식 메시지에도 통한다."""
+    if not text:
+        return None
+    for m in data["matches"]:
+        if f"{m['home']} vs {m['away']}" in text and f"{m['date'][5:].replace('-', '/')}(" in text:
+            return m
+    return None
+
+
+def watch_plan(m, open_at, kind, now):
+    """찍은 경기에 언제 소리 알림이 갈지 사람 말로."""
+    if open_at:
+        tag = "" if kind == "정확" else " (구단 관행 기준 추정)"
+        if now >= open_at:
+            return "이미 예매가 열려 있어요! 위 링크에서 바로 예매하세요."
+        return (f"예매 오픈 {open_at.strftime('%m/%d')}({WD[open_at.weekday()]}) "
+                f"{open_at.strftime('%H:%M')}{tag}\n오픈 하루 전에 🔔 소리 알림으로 알려드릴게요.")
+    if m["sport"] == "축구":
+        if m.get("ticketKind") == "shop":
+            return "이미 예매가 열려 있어요! 위 링크에서 바로 예매하세요."
+        return "예매 페이지가 열리는 순간 🔔 소리 알림으로 알려드릴게요."
+    if m["sport"] == "배구":
+        return "연맹이 예매 일정을 올리면(보통 경기 5일 전 오픈) 오픈 하루 전에 🔔 알려드릴게요."
+    return "이 리그는 예매 오픈 시각이 공개되지 않아서, 경기 7일 전에 🔔 소리 알림으로 알려드릴게요."
+
+
+def handle_commands(tg, state, data=None, kovo_rows=None, now=None):
+    """봇이 받은 메시지를 읽어 구독·관심 경기를 갱신한다. 주인의 chat_id 만 믿는다."""
     changed = False
+    data = data or {"matches": []}
+    now = now or datetime.now(KST)
     for u in tg.updates(state.get("offset", 0) + 1):
         state["offset"] = max(state.get("offset", 0), u["update_id"])
         msg = u.get("message") or {}
@@ -270,11 +312,45 @@ def handle_commands(tg, state):
                     keyboard=setup_keyboard(rules, state["updated"]))
             continue
 
+        # ② 경기 알림에 답장 → 관심 경기 찍기 / 빼기
+        replied = msg.get("reply_to_message") or {}
+        if replied and not text.startswith("/"):
+            m = find_match_in_text(replied.get("text") or "", data)
+            watch = state.setdefault("watch", {})
+            if not m:
+                tg.send("어떤 경기인지 찾지 못했어요. 경기 알림 메시지에 답장해주세요.", silent=True)
+                continue
+            key = match_key(m)
+            if text in UNWATCH_WORDS:
+                watch.pop(key, None)
+                changed = True
+                tg.send(f"☆ 관심 경기에서 뺐어요\n{fmt_match(m)}", silent=True)
+                continue
+            open_at, kind = find_open_time(m, kovo_rows or [])
+            # 찍는 순간 이미 열려 있던 축구 경기는 '열렸다' 알림을 따로 또 보내지 않는다
+            already = bool(m["sport"] == "축구" and m.get("ticketKind") == "shop")
+            watch[key] = {"at": now.isoformat(timespec="seconds"), "already_open": already}
+            changed = True
+            tg.send(f"⭐ 관심 경기로 찍어뒀어요\n{fmt_match(m)}\n\n{watch_plan(m, open_at, kind, now)}",
+                    silent=True)
+            continue
+
         if not text:
+            continue
+        if text.startswith("/관심"):
+            items = []
+            for key in sorted(state.get("watch", {})):
+                m = next((x for x in data["matches"] if match_key(x) == key), None)
+                if m:
+                    items.append(f"⭐ {m['date'][5:].replace('-', '/')} {m['league']} · {m['home']} vs {m['away']}")
+            tg.send("관심 경기\n" + ("\n".join(items) or "아직 없어요. 경기 알림에 아무 말이나 답장하면 찍혀요."),
+                    silent=True)
             continue
         if text.startswith(("/start", "/설정")):
             tg.send("안녕하세요, 직관 알리미입니다! 🏟\n"
                     "아래 [⚙️ 알림 설정] 버튼을 눌러 조건을 고르고 저장하세요.\n"
+                    "경기 알림은 소리 없이 오고, 가고 싶은 경기 알림에 답장하면 ⭐ 찍혀서\n"
+                    "예매 하루 전에 그 경기만 🔔 소리로 알려드려요. (찍은 목록: /관심)\n"
                     f"\n지금 저장된 조건\n{subs_summary(subs)}",
                     keyboard=setup_keyboard(subs, state.get("updated", 0)))
         elif text.startswith("/목록"):
@@ -366,14 +442,17 @@ def fmt_match(m):
     return "\n".join(lines)
 
 
-def build_alerts(state, data, now):
+def build_alerts(state, data, now, kovo_rows=None):
+    """보낼 알림 목록 [(본문, 소리없이?)] 을 만든다.
+    구독 조건에 맞는 경기의 일반 알림은 전부 🔕 소리 없이,
+    ⭐ 찍어둔 경기의 '예매 하루 전' 알림만 🔔 소리 있게 보낸다."""
     sent = state.setdefault("sent", {})
     subs = state.get("subs", [])
-    if not subs:
-        return []
-    kovo_rows = kovo_open_times()
+    watch = state.setdefault("watch", {})
+    kovo_rows = kovo_rows if kovo_rows is not None else kovo_open_times()
     today = now.date()
     alerts = []
+    stamp = now.isoformat(timespec="seconds")
 
     for m in data["matches"]:
         if m.get("finished"):
@@ -383,35 +462,57 @@ def build_alerts(state, data, now):
         except ValueError:
             continue
         left = (gdate - today).days
-        if left < 0 or left > 15:
+        if left < 0:
+            continue
+        key = match_key(m)
+        watched = key in watch
+
+        # ── ⭐ 찍어둔 경기: 소리 알림 (구독 조건과 무관하게, 날짜가 멀어도) ──
+        if watched:
+            open_at, kind = find_open_time(m, kovo_rows)
+            tag = "" if kind == "정확" else " (추정)"
+            if open_at:
+                days = (open_at.date() - today).days
+                if 0 <= days <= 1 and now < open_at and f"w1|{key}" not in sent:
+                    sent[f"w1|{key}"] = stamp
+                    when = "오늘" if days == 0 else "내일"
+                    alerts.append((f"🔔 ⭐ {when} 예매 오픈 · {open_at.strftime('%H:%M')}{tag}\n{fmt_match(m)}", False))
+            elif m["sport"] == "축구":
+                if m.get("ticketKind") == "shop" and not watch[key].get("already_open") \
+                        and f"wopen|{key}" not in sent:
+                    sent[f"wopen|{key}"] = stamp
+                    alerts.append((f"🔔 ⭐ 예매 오픈!\n{fmt_match(m)}", False))
+            elif m["sport"] == "농구":      # 오픈 시각을 알 길이 없어 경기 7일 전에 알린다
+                if left <= 7 and f"w7|{key}" not in sent:
+                    sent[f"w7|{key}"] = stamp
+                    alerts.append((f"🔔 ⭐ D-{left} · 예매 오픈을 확인하세요\n{fmt_match(m)}", False))
+
+        # ── 구독 조건 알림: 전부 소리 없이 ──
+        if left > 15 or not subs or not any(rule_matches(r, m) for r in subs):
             continue
 
-        hit = [r for r in subs if rule_matches(r, m)]
-        if not hit:
-            continue
-        key = f"{m['date']}|{m['league']}|{norm(m['home'])}|{norm(m['away'])}"
-
-        # ① D-14 사전 알림 — 전 종목
         if left <= 14 and f"pre|{key}" not in sent:
-            sent[f"pre|{key}"] = now.isoformat(timespec="seconds")
-            alerts.append(f"📅 D-{left} 사전 알림\n{fmt_match(m)}")
+            sent[f"pre|{key}"] = stamp
+            alerts.append((f"📅 D-{left} 사전 알림\n{fmt_match(m)}", True))
 
         open_at, kind = find_open_time(m, kovo_rows)
-
-        # ② 오픈 임박 — 오픈까지 24시간 이내
-        if open_at and f"soon|{key}" not in sent and timedelta(0) <= (open_at - now) <= timedelta(hours=24):
-            sent[f"soon|{key}"] = now.isoformat(timespec="seconds")
+        if open_at and f"soon|{key}" not in sent and timedelta(0) <= (open_at - now) <= timedelta(hours=24) \
+                and not watched:          # 찍은 경기는 위에서 소리로 이미 알린다
+            sent[f"soon|{key}"] = stamp
             tag = "" if kind == "정확" else " (추정)"
             when = "오늘" if open_at.date() == today else "내일"
-            alerts.append(f"⏰ 예매 오픈 임박 · {when} {open_at.strftime('%H:%M')}{tag}\n{fmt_match(m)}")
+            alerts.append((f"⏰ 예매 오픈 임박 · {when} {open_at.strftime('%H:%M')}{tag}\n{fmt_match(m)}", True))
 
-        # ③ 예매 열림 — V리그는 오픈 시각 경과, K리그는 예매 링크 등장
         opened = (open_at and now >= open_at and kind == "정확") or \
                  (m.get("ticketKind") == "shop" and m["sport"] == "축구")
-        if opened and f"open|{key}" not in sent:
-            sent[f"open|{key}"] = now.isoformat(timespec="seconds")
-            alerts.append(f"🎫 예매 오픈\n{fmt_match(m)}")
+        if opened and f"open|{key}" not in sent and not (watched and m["sport"] == "축구"):
+            sent[f"open|{key}"] = stamp
+            alerts.append((f"🎫 예매 오픈\n{fmt_match(m)}", True))
 
+    # 경기가 지난 관심 경기는 정리
+    for key in list(watch):
+        if key.split("|", 1)[0] < today.isoformat():
+            watch.pop(key)
     return alerts
 
 
@@ -431,12 +532,13 @@ def main():
     now = datetime.now(KST)
     tg = TG(token, chat, args.dry)
 
-    sub_changed = handle_commands(tg, state) if not args.dry else False
+    kovo_rows = kovo_open_times()
+    sub_changed = handle_commands(tg, state, data, kovo_rows, now) if not args.dry else False
 
-    alerts = build_alerts(state, data, now)
+    alerts = build_alerts(state, data, now, kovo_rows)
     ok = 0
-    for a in alerts:            # 헷갈리지 않게 경기·종류별로 따로 보낸다
-        ok += 1 if tg.send(a) else 0
+    for text, silent in alerts:     # 헷갈리지 않게 경기·종류별로 따로 보낸다
+        ok += 1 if tg.send(text, silent=silent) else 0
 
     # 6개월 지난 발송 기록은 청소한다
     cutoff = (now - timedelta(days=180)).isoformat()
@@ -444,7 +546,9 @@ def main():
 
     if not args.dry:
         STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"구독 {len(state.get('subs', []))}건 · 알림 {len(alerts)}건 (발송 {ok})"
+    loud = sum(1 for _, silent in alerts if not silent)
+    print(f"구독 {len(state.get('subs', []))}건 · 관심 {len(state.get('watch', {}))}경기 · "
+          f"알림 {len(alerts)}건 (🔔 {loud} · 발송 {ok})"
           + (" · 구독 변경됨" if sub_changed else ""))
 
 
