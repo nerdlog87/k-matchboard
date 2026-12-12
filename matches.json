@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-11T19:41:45+09:00",
+ "generatedAt": "2026-12-12T19:48:59+09:00",
  "sports": [
   "축구",
   "야구",
@@ -26,7 +26,7 @@
    "count": 228,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:09+09:00"
+   "fetchedAt": "2026-12-12T19:48:26+09:00"
   },
   {
    "name": "K리그2",
@@ -46,7 +46,7 @@
    "count": 275,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:17+09:00"
+   "fetchedAt": "2026-12-12T19:48:33+09:00"
   },
   {
    "name": "코리아컵",
@@ -66,7 +66,7 @@
    "count": 0,
    "status": "empty",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:25+09:00"
+   "fetchedAt": "2026-12-12T19:48:40+09:00"
   },
   {
    "name": "ACL 엘리트",
@@ -86,7 +86,7 @@
    "count": 35,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:31+09:00"
+   "fetchedAt": "2026-12-12T19:48:45+09:00"
   },
   {
    "name": "ACL 2",
@@ -106,7 +106,7 @@
    "count": 14,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:35+09:00"
+   "fetchedAt": "2026-12-12T19:48:49+09:00"
   },
   {
    "name": "K3리그",
@@ -186,7 +186,7 @@
    "count": 369,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:37+09:00"
+   "fetchedAt": "2026-12-12T19:48:51+09:00"
   },
   {
    "name": "WKBL",
@@ -206,7 +206,7 @@
    "count": 105,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:44+09:00"
+   "fetchedAt": "2026-12-12T19:48:57+09:00"
   },
   {
    "name": "V리그 남자부",
@@ -226,7 +226,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:45+09:00"
+   "fetchedAt": "2026-12-12T19:48:58+09:00"
   },
   {
    "name": "V리그 여자부",
@@ -246,7 +246,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-11T19:41:45+09:00"
+   "fetchedAt": "2026-12-12T19:48:59+09:00"
   },
   {
    "name": "KOVO컵",
@@ -33212,24 +33212,6 @@
    "date": "2026-11-24",
    "time": "19:00",
    "round": null,
-   "home": "대전",
-   "away": "베이징 FC",
-   "venue": "대전 월드컵",
-   "finished": true,
-   "homeGoal": 3,
-   "awayGoal": 2,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "https://www.dhcfc.kr/",
-   "ticketKind": "club"
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-11-24",
-   "time": "19:00",
-   "round": null,
    "home": "교토 상가",
    "away": "포항",
    "venue": "교토 스타디움",
@@ -33241,6 +33223,24 @@
    "note": "",
    "ticketUrl": "",
    "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-11-24",
+   "time": "19:00",
+   "round": null,
+   "home": "대전",
+   "away": "베이징 FC",
+   "venue": "대전 월드컵",
+   "finished": true,
+   "homeGoal": 3,
+   "awayGoal": 2,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.dhcfc.kr/",
+   "ticketKind": "club"
   },
   {
    "sport": "배구",
@@ -35195,9 +35195,9 @@
    "home": "서울 SK",
    "away": "부산 KCC",
    "venue": "잠실학생체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 87,
+   "awayGoal": 81,
    "broadcast": "tvN SPORTS",
    "attendance": null,
    "note": "",
@@ -35213,9 +35213,9 @@
    "home": "KB손해보험",
    "away": "현대캐피탈",
    "venue": "평택이충문화체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 1,
+   "awayGoal": 3,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35231,9 +35231,9 @@
    "home": "흥국생명",
    "away": "한국도로공사",
    "venue": "인천삼산월드체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 3,
+   "awayGoal": 2,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35249,9 +35249,9 @@
    "home": "KB스타즈",
    "away": "삼성생명",
    "venue": "용인실내체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 78,
+   "awayGoal": 66,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35267,9 +35267,9 @@
    "home": "창원 LG",
    "away": "울산 현대모비스",
    "venue": "창원체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 94,
+   "awayGoal": 81,
    "broadcast": "tvN SPORTS",
    "attendance": null,
    "note": "",
@@ -35285,9 +35285,9 @@
    "home": "안양 정관장",
    "away": "고양 소노",
    "venue": "안양 정관장 아레나",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 81,
+   "awayGoal": 76,
    "broadcast": "IB SPORTS",
    "attendance": null,
    "note": "",
@@ -35303,9 +35303,9 @@
    "home": "한국전력",
    "away": "삼성화재",
    "venue": "수원체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 2,
+   "awayGoal": 3,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35321,9 +35321,9 @@
    "home": "우리은행",
    "away": "하나은행",
    "venue": "부천체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 63,
+   "awayGoal": 54,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35339,9 +35339,9 @@
    "home": "IBK기업은행",
    "away": "SOOP",
    "venue": "화성종합실내체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 3,
+   "awayGoal": 1,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35357,9 +35357,9 @@
    "home": "BNK 썸",
    "away": "신한은행",
    "venue": "인천도원체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 71,
+   "awayGoal": 64,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -35375,10 +35375,10 @@
    "home": "서울 삼성",
    "away": "원주 DB",
    "venue": "잠실학생체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
-   "broadcast": "tvN SPORTS",
+   "finished": true,
+   "homeGoal": 73,
+   "awayGoal": 92,
+   "broadcast": "",
    "attendance": null,
    "note": "",
    "ticketUrl": "https://thunders.kbl.or.kr/",
