@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-16T00:09:53+09:00",
+ "generatedAt": "2026-12-16T18:22:26+09:00",
  "sports": [
   "축구",
   "야구",
@@ -24,7 +24,7 @@
     "dark": "#1E2A3E"
    },
    "count": 228,
-   "status": "ok",
+   "status": "offseason",
    "error": "",
    "fetchedAt": "2026-12-16T00:09:16+09:00"
   },
@@ -44,7 +44,7 @@
     "dark": "#381F1D"
    },
    "count": 275,
-   "status": "ok",
+   "status": "offseason",
    "error": "",
    "fetchedAt": "2026-12-16T00:09:24+09:00"
   },
@@ -66,7 +66,7 @@
    "count": 0,
    "status": "empty",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:32+09:00"
+   "fetchedAt": "2026-12-16T18:22:06+09:00"
   },
   {
    "name": "ACL 엘리트",
@@ -86,7 +86,7 @@
    "count": 35,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:37+09:00"
+   "fetchedAt": "2026-12-16T18:22:11+09:00"
   },
   {
    "name": "ACL 2",
@@ -106,7 +106,7 @@
    "count": 14,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:42+09:00"
+   "fetchedAt": "2026-12-16T18:22:16+09:00"
   },
   {
    "name": "K3리그",
@@ -186,7 +186,7 @@
    "count": 369,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:43+09:00"
+   "fetchedAt": "2026-12-16T18:22:17+09:00"
   },
   {
    "name": "WKBL",
@@ -206,7 +206,7 @@
    "count": 105,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:52+09:00"
+   "fetchedAt": "2026-12-16T18:22:24+09:00"
   },
   {
    "name": "V리그 남자부",
@@ -226,7 +226,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:53+09:00"
+   "fetchedAt": "2026-12-16T18:22:26+09:00"
   },
   {
    "name": "V리그 여자부",
@@ -246,7 +246,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-16T00:09:53+09:00"
+   "fetchedAt": "2026-12-16T18:22:26+09:00"
   },
   {
    "name": "KOVO컵",
@@ -298,44 +298,7 @@
   "제주SK FC": "https://www.jejuskfc.com/",
   "제주": "https://www.jejuskfc.com/",
   "포항 스틸러스": "https://www.steelers.co.kr",
-  "포항": "https://www.steelers.co.kr",
-  "경남FC": "http://www.gyeongnamfc.com",
-  "경남": "http://www.gyeongnamfc.com",
-  "김포FC": "https://www.gimpofc.com",
-  "김포": "https://www.gimpofc.com",
-  "김해FC2008": "https://gimhaefc2008.com/",
-  "김해": "https://gimhaefc2008.com/",
-  "대구FC": "https://daegufc.co.kr",
-  "대구": "https://daegufc.co.kr",
-  "부산 아이파크": "https://www.busanipark.com",
-  "부산": "https://www.busanipark.com",
-  "서울 이랜드": "https://www.seoulelandfc.com",
-  "서울E": "https://www.seoulelandfc.com",
-  "서울 이랜드 FC": "https://www.seoulelandfc.com",
-  "성남FC": "https://seongnamfc.com/",
-  "성남": "https://seongnamfc.com/",
-  "수원 삼성": "https://www.bluewings.kr/",
-  "수원": "https://www.bluewings.kr/",
-  "수원 삼성 블루윙즈": "https://www.bluewings.kr/",
-  "수원FC": "https://www.suwonfc.com",
-  "안산 그리너스": "https://www.greenersfc.com/",
-  "안산": "https://www.greenersfc.com/",
-  "안산 그리너스 축구단": "https://www.greenersfc.com/",
-  "용인FC": "https://www.yonginfc.co.kr/",
-  "용인": "https://www.yonginfc.co.kr/",
-  "전남 드래곤즈": "https://www.dragons.co.kr",
-  "전남": "https://www.dragons.co.kr",
-  "천안시티FC": "https://cheonancityfc.kr/",
-  "천안": "https://cheonancityfc.kr/",
-  "충남 아산 FC": "https://www.asanfc.com",
-  "충남아산": "https://www.asanfc.com",
-  "충남아산 프로축구단": "https://www.asanfc.com",
-  "충북 청주FC": "https://chfc.kr/",
-  "충북청주": "https://chfc.kr/",
-  "파주프런티어FC": "https://www.pajufrontier.com/",
-  "파주": "https://www.pajufrontier.com/",
-  "화성FC": "https://www.hwaseongfc.com/",
-  "화성": "https://www.hwaseongfc.com/"
+  "포항": "https://www.steelers.co.kr"
  },
  "matches": [
   {
@@ -470,24 +433,6 @@
    "date": "2026-02-16",
    "time": "19:00",
    "round": null,
-   "home": "감바 오사카",
-   "away": "대전",
-   "venue": "수이타 시티 풋볼 스타디움",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "",
-   "ticketKind": ""
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-02-16",
-   "time": "19:00",
-   "round": null,
    "home": "전북",
    "away": "상하이 포트 FC",
    "venue": "전주 월드컵",
@@ -521,6 +466,24 @@
   {
    "sport": "축구",
    "league": "ACL 엘리트",
+   "date": "2026-02-16",
+   "time": "19:00",
+   "round": null,
+   "home": "감바 오사카",
+   "away": "대전",
+   "venue": "수이타 시티 풋볼 스타디움",
+   "finished": false,
+   "homeGoal": null,
+   "awayGoal": null,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "",
+   "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
    "date": "2026-02-17",
    "time": "19:00",
    "round": null,
@@ -542,9 +505,9 @@
    "date": "2026-02-18",
    "time": "19:00",
    "round": null,
-   "home": "멜버른 시티 FC",
-   "away": "강원",
-   "venue": "멜버른 스타디움",
+   "home": "상하이 포트 FC",
+   "away": "울산",
+   "venue": "푸둥 아레나",
    "finished": true,
    "homeGoal": 0,
    "awayGoal": 0,
@@ -560,9 +523,9 @@
    "date": "2026-02-18",
    "time": "19:00",
    "round": null,
-   "home": "상하이 포트 FC",
-   "away": "울산",
-   "venue": "푸둥 아레나",
+   "home": "멜버른 시티 FC",
+   "away": "강원",
+   "venue": "멜버른 스타디움",
    "finished": true,
    "homeGoal": 0,
    "awayGoal": 0,
@@ -28586,24 +28549,6 @@
    "date": "2026-10-13",
    "time": "19:00",
    "round": null,
-   "home": "포항",
-   "away": "조호르",
-   "venue": "포항 스틸야드",
-   "finished": true,
-   "homeGoal": 0,
-   "awayGoal": 2,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "https://www.steelers.co.kr",
-   "ticketKind": "club"
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-10-13",
-   "time": "19:00",
-   "round": null,
    "home": "상하이 포트 FC",
    "away": "대전",
    "venue": "푸둥아레나",
@@ -28615,6 +28560,24 @@
    "note": "",
    "ticketUrl": "",
    "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-10-13",
+   "time": "19:00",
+   "round": null,
+   "home": "포항",
+   "away": "조호르",
+   "venue": "포항 스틸야드",
+   "finished": true,
+   "homeGoal": 0,
+   "awayGoal": 2,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.steelers.co.kr",
+   "ticketKind": "club"
   },
   {
    "sport": "농구",
@@ -30890,24 +30853,6 @@
    "date": "2026-11-03",
    "time": "19:00",
    "round": null,
-   "home": "전북",
-   "away": "조호르",
-   "venue": "전주 월드컵",
-   "finished": true,
-   "homeGoal": 2,
-   "awayGoal": 0,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "https://www.hyundai-motorsfc.com",
-   "ticketKind": "club"
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-11-03",
-   "time": "19:00",
-   "round": null,
    "home": "가시와 레이솔",
    "away": "대전",
    "venue": "가시와 싸커스타디움",
@@ -30919,6 +30864,24 @@
    "note": "",
    "ticketUrl": "",
    "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-11-03",
+   "time": "19:00",
+   "round": null,
+   "home": "전북",
+   "away": "조호르",
+   "venue": "전주 월드컵",
+   "finished": true,
+   "homeGoal": 2,
+   "awayGoal": 0,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.hyundai-motorsfc.com",
+   "ticketKind": "club"
   },
   {
    "sport": "농구",
@@ -33212,24 +33175,6 @@
    "date": "2026-11-24",
    "time": "19:00",
    "round": null,
-   "home": "교토 상가",
-   "away": "포항",
-   "venue": "교토 스타디움",
-   "finished": true,
-   "homeGoal": 1,
-   "awayGoal": 0,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "",
-   "ticketKind": ""
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-11-24",
-   "time": "19:00",
-   "round": null,
    "home": "대전",
    "away": "베이징 FC",
    "venue": "대전 월드컵",
@@ -33241,6 +33186,24 @@
    "note": "",
    "ticketUrl": "https://www.dhcfc.kr/",
    "ticketKind": "club"
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-11-24",
+   "time": "19:00",
+   "round": null,
+   "home": "교토 상가",
+   "away": "포항",
+   "venue": "교토 스타디움",
+   "finished": true,
+   "homeGoal": 1,
+   "awayGoal": 0,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "",
+   "ticketKind": ""
   },
   {
    "sport": "배구",
@@ -35645,9 +35608,9 @@
    "home": "LG",
    "away": "상무",
    "venue": "경희대 선승관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 57,
+   "awayGoal": 91,
    "broadcast": "KBL TV",
    "attendance": null,
    "note": "D리그 1차",
@@ -35663,9 +35626,9 @@
    "home": "삼성",
    "away": "한국가스공사",
    "venue": "경희대 선승관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 72,
+   "awayGoal": 61,
    "broadcast": "KBL TV",
    "attendance": null,
    "note": "D리그 1차",
