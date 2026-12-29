@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "generatedAt": "2026-12-28T09:22:34+09:00",
+ "generatedAt": "2026-12-29T12:18:11+09:00",
  "sports": [
   "축구",
   "야구",
@@ -66,7 +66,7 @@
    "count": 0,
    "status": "empty",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:13+09:00"
+   "fetchedAt": "2026-12-29T12:17:53+09:00"
   },
   {
    "name": "ACL 엘리트",
@@ -86,7 +86,7 @@
    "count": 35,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:19+09:00"
+   "fetchedAt": "2026-12-29T12:17:58+09:00"
   },
   {
    "name": "ACL 2",
@@ -106,7 +106,7 @@
    "count": 14,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:23+09:00"
+   "fetchedAt": "2026-12-29T12:18:02+09:00"
   },
   {
    "name": "K3리그",
@@ -186,7 +186,7 @@
    "count": 369,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:25+09:00"
+   "fetchedAt": "2026-12-29T12:18:03+09:00"
   },
   {
    "name": "WKBL",
@@ -206,7 +206,7 @@
    "count": 105,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:32+09:00"
+   "fetchedAt": "2026-12-29T12:18:10+09:00"
   },
   {
    "name": "V리그 남자부",
@@ -226,7 +226,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:33+09:00"
+   "fetchedAt": "2026-12-29T12:18:11+09:00"
   },
   {
    "name": "V리그 여자부",
@@ -246,7 +246,7 @@
    "count": 126,
    "status": "ok",
    "error": "",
-   "fetchedAt": "2026-12-28T09:22:34+09:00"
+   "fetchedAt": "2026-12-29T12:18:11+09:00"
   },
   {
    "name": "KOVO컵",
@@ -307,24 +307,6 @@
    "date": "2026-02-09",
    "time": "19:00",
    "round": null,
-   "home": "대전",
-   "away": "가시마 앤틀러스",
-   "venue": "대전 월드컵",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
-   "broadcast": "",
-   "attendance": 0,
-   "note": "",
-   "ticketUrl": "https://www.dhcfc.kr/",
-   "ticketKind": "club"
-  },
-  {
-   "sport": "축구",
-   "league": "ACL 엘리트",
-   "date": "2026-02-09",
-   "time": "19:00",
-   "round": null,
    "home": "교토 상가",
    "away": "전북",
    "venue": "교토 스타디움",
@@ -336,6 +318,24 @@
    "note": "",
    "ticketUrl": "",
    "ticketKind": ""
+  },
+  {
+   "sport": "축구",
+   "league": "ACL 엘리트",
+   "date": "2026-02-09",
+   "time": "19:00",
+   "round": null,
+   "home": "대전",
+   "away": "가시마 앤틀러스",
+   "venue": "대전 월드컵",
+   "finished": false,
+   "homeGoal": null,
+   "awayGoal": null,
+   "broadcast": "",
+   "attendance": 0,
+   "note": "",
+   "ticketUrl": "https://www.dhcfc.kr/",
+   "ticketKind": "club"
   },
   {
    "sport": "축구",
@@ -36670,9 +36670,9 @@
    "home": "원주 DB",
    "away": "수원 KT",
    "venue": "원주DB프로미아레나",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 75,
+   "awayGoal": 104,
    "broadcast": "tvN SPORTS",
    "attendance": null,
    "note": "",
@@ -36688,9 +36688,9 @@
    "home": "삼성생명",
    "away": "하나은행",
    "venue": "부천체육관",
-   "finished": false,
-   "homeGoal": null,
-   "awayGoal": null,
+   "finished": true,
+   "homeGoal": 63,
+   "awayGoal": 79,
    "broadcast": "",
    "attendance": null,
    "note": "",
@@ -36763,7 +36763,7 @@
    "finished": false,
    "homeGoal": null,
    "awayGoal": null,
-   "broadcast": "",
+   "broadcast": "MBC SPORTS+ / JTBC SPORTS",
    "attendance": null,
    "note": "EASL",
    "ticketUrl": "",
